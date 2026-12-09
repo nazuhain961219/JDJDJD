@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ms" class="dark"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>JABATAN DASAR HYPER CASUAL GAMES — 18 Pemain. 6 Cabaran. 1 Juara.</title>
+    
+
+    
+
+    
+
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/css/utilities.css">
+    <link rel="stylesheet" href="/css/game.css">
+    <script defer src="/vendor/three.js"></script>
+    <script defer src="/vendor/tone.js"></script>
+    <script defer src="/socket.io/socket.io.js"></script>
+    <script defer src="/js/game-rules.js"></script>
+    <script defer src="/js/network.js"></script>
+    <script defer src="/js/game.js"></script>
+</head>
+<body>
+    <!-- 3D WebGL Viewport -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Custom Toast / Notification Banner (Replaces alert) -->
+    <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none w-full max-w-md px-4"></div>
+
+    <!-- ========================================================= -->
+    <!-- 1. LANDING PAGE VIEW                                      -->
+    <!-- ========================================================= -->
+    <div id="view-landing" class="fixed inset-0 z-20 flex flex-col justify-between p-4 sm:p-8 overflow-y-auto pointer-events-auto">
+        <!-- Top Header Bar -->
+        <header class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 glass-panel px-4 py-2 rounded-2xl">
+                <div class="w-10 h-10 rounded-xl bg-ptptnBlue border-2 border-ptptnYellow flex items-center justify-center font-display font-black text-ptptnYellow text-lg shadow-lg">
+                    JD
+                </div>
+                <div>
+                    <div class="text-xs font-semibold tracking-wider text-electricBlue uppercase">Jabatan Dasar • PTPTN</div>
+                    <div class="text-xs text-slate-300">Platform Kejohanan Multiplayer 3D</div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button onclick="openModal('modal-howto')" class="glass-panel hover:bg-white/10 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 btn-3d">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="help-circle" aria-hidden="true" class="lucide lucide-help-circle w-4 h-4 text-ptptnYellow"><circle cx="12" cy="12" r="10"></circle><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"></path><path d="M12 17h.01"></path></svg>
+                    <span>Cara Bermain</span>
+                </button>
+                <button onclick="openModal('modal-settings')" class="glass-panel hover:bg-white/10 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 btn-3d">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="settings" aria-hidden="true" class="lucide lucide-settings w-4 h-4 text-electricBlue"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    <span class="hidden sm:inline">Tetapan</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Center Hero Title & Action Cards -->
+        <main class="my-auto flex flex-col items-center text-center max-w-4xl mx-auto py-4">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ptptnBlue/80 border border-ptptnYellow/50 text-ptptnYellow text-xs sm:text-sm font-bold tracking-wider uppercase mb-4 shadow-lg">
+                <span class="w-2 h-2 rounded-full bg-emeraldGreen animate-ping"></span>
+                Edisi Recharge Day &amp; Team Building
+            </div>
+
+            <h1 class="font-display font-black text-3xl sm:text-5xl md:text-6xl tracking-tight text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.8)] leading-tight">
+                JABATAN DASAR<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-ptptnYellow via-amber-300 to-electricBlue">
+                    HYPER CASUAL GAMES
+                </span>
+            </h1>
+
+            <p class="mt-3 sm:mt-4 font-display font-bold text-base sm:text-xl text-ptptnYellow tracking-widest uppercase">
+                18 Pemain. 6 Cabaran. 1 Juara.
+            </p>
+
+            <p class="mt-2 text-xs sm:text-sm text-slate-300 max-w-xl">
+                Tiada pemasangan aplikasi diperlukan. Sertai terus menggunakan pelayar telefon pintar, tablet atau komputer riba melalui Room Code atau imbasan QR.
+            </p>
+
+            <!-- Primary CTA Grid -->
+            <div class="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 w-full max-w-4xl">
+                <!-- Cipta Bilik (Host) -->
+                <button onclick="createHostRoom()" class="btn-3d bg-gradient-to-br from-ptptnBlue to-indigo-900 border-2 border-ptptnYellow p-4 rounded-2xl text-left flex flex-col justify-between shadow-xl pulse-glow group">
+                    <div class="w-11 h-11 rounded-xl bg-ptptnYellow text-darkNavy flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="crown" aria-hidden="true" class="lucide lucide-crown w-6 h-6"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"></path><path d="M5 21h14"></path></svg>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-base sm:text-lg text-ptptnYellow">Cipta Bilik</div>
+                        <div class="text-xs text-slate-200 mt-0.5">Panel Hos &amp; Paparan Projektor</div>
+                    </div>
+                </button>
+
+                <!-- Sertai Permainan (Player) -->
+                <button onclick="openJoinModal()" class="btn-3d bg-gradient-to-br from-emerald-600 to-teal-900 border-2 border-emerald-400 p-4 rounded-2xl text-left flex flex-col justify-between shadow-xl group">
+                    <div class="w-11 h-11 rounded-xl bg-white text-emerald-900 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="gamepad-2" aria-hidden="true" class="lucide lucide-gamepad-2 w-6 h-6"><line x1="6" x2="10" y1="11" y2="11"></line><line x1="8" x2="8" y1="9" y2="13"></line><line x1="15" x2="15.01" y1="12" y2="12"></line><line x1="18" x2="18.01" y1="10" y2="10"></line><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"></path></svg>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-base sm:text-lg text-white">Sertai Permainan</div>
+                        <div class="text-xs text-emerald-100 mt-0.5">Masukkan Room Code / QR</div>
+                    </div>
+                </button>
+
+                <!-- Practice Mode -->
+                <button onclick="startPracticeMode()" class="btn-3d glass-panel hover:bg-white/10 border border-electricBlue/50 p-4 rounded-2xl text-left flex flex-col justify-between shadow-xl group">
+                    <div class="w-11 h-11 rounded-xl bg-electricBlue/20 text-electricBlue border border-electricBlue/40 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="zap" aria-hidden="true" class="lucide lucide-zap w-6 h-6"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"></path></svg>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-base sm:text-lg text-electricBlue">Practice Mode</div>
+                        <div class="text-xs text-slate-300 mt-0.5">Uji 6 Mini Game &amp; Kawalan</div>
+                    </div>
+                </button>
+
+                <!-- Pilih Avatar -->
+                <button onclick="openAvatarModal()" class="btn-3d glass-panel hover:bg-white/10 border border-neonPurple/50 p-4 rounded-2xl text-left flex flex-col justify-between shadow-xl group">
+                    <div class="w-11 h-11 rounded-xl bg-neonPurple/20 text-neonPurple border border-neonPurple/40 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="user-check" aria-hidden="true" class="lucide lucide-user-check w-6 h-6"><path d="m16 11 2 2 4-4"></path><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-base sm:text-lg text-purple-300">Pilih Avatar</div>
+                        <div id="landing-avatar-label" class="text-xs text-slate-300 mt-0.5 truncate">1. Pakar Dasar</div>
+                    </div>
+                </button>
+            </div>
+        </main>
+
+        <!-- Footer Info -->
+        <footer class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 glass-panel px-4 py-2.5 rounded-2xl">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-emeraldGreen"></span>
+                <span>Enjin WebGL 3D Low-Poly • Sokongan Cross-Device (Android, iOS, Desktop)</span>
+            </div>
+            <div class="font-medium text-slate-300">
+                Tiada Penyingkiran • Semua 18 Pemain Beraksi Hingga Pusingan Akhir
+            </div>
+        </footer>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 2. WAITING LOBBY & HOST DASHBOARD                         -->
+    <!-- ========================================================= -->
+    <div id="view-lobby" class="fixed inset-0 z-20 hidden flex-col p-3 sm:p-6 overflow-y-auto pointer-events-auto">
+        <!-- Top Bar -->
+        <div class="glass-panel rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-3">
+                <button onclick="leaveLobby()" class="p-2.5 rounded-xl bg-white/10 hover:bg-red-500/30 text-white btn-3d" title="Keluar Bilik">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" aria-hidden="true" class="lucide lucide-arrow-left w-5 h-5"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+                </button>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-md bg-ptptnYellow text-darkNavy font-display font-black text-xs">BILIK MENUNGGU</span>
+                        <span id="lobby-role-badge" class="px-2.5 py-0.5 rounded-md bg-electricBlue/20 text-electricBlue font-bold text-xs">HOS</span>
+                    </div>
+                    <h2 class="font-display font-bold text-lg sm:text-2xl text-white mt-0.5">JABATAN DASAR TOURNAMENT</h2>
+                </div>
+            </div>
+
+            <!-- Room Code & Player Count -->
+            <div class="flex flex-wrap items-center gap-3">
+                <div class="glass-card px-4 py-2 rounded-xl flex items-center gap-3">
+                    <div>
+                        <div class="text-[10px] uppercase tracking-wider text-slate-300">Room Code</div>
+                        <div id="lobby-room-code" class="font-display font-black text-xl sm:text-2xl text-ptptnYellow tracking-widest">JD2026</div>
+                    </div>
+                    <button onclick="copyRoomCode()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white" title="Salin Kod">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="copy" aria-hidden="true" class="lucide lucide-copy w-4 h-4"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+                    </button>
+                </div>
+
+                <div class="bg-ptptnBlue/90 border border-ptptnYellow/50 px-4 py-2 rounded-xl text-center">
+                    <div class="text-[10px] uppercase tracking-wider text-ptptnYellow">Kapasiti Sesi</div>
+                    <div id="lobby-player-counter" class="font-display font-black text-base sm:text-xl text-white">1/18 PEMAIN</div>
+                </div>
+
+                <button id="btn-open-projector" onclick="toggleProjectorMode()" class="hidden flex items-center gap-2 px-4 py-3 rounded-xl bg-neonPurple hover:bg-purple-500 text-white font-bold text-xs sm:text-sm btn-3d shadow-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="monitor" aria-hidden="true" class="lucide lucide-monitor w-4 h-4"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg>
+                    <span>Projector Screen</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Lobby Content Grid -->
+        <div class="lobby-grid grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 min-h-0">
+            <!-- Left Column: QR Code & Host Controls -->
+            <div class="lobby-sidebar lg:col-span-4 flex flex-col gap-4 overflow-y-auto pr-1">
+                <!-- QR Code Card -->
+                <div class="glass-panel rounded-2xl p-4 flex items-center gap-4">
+                    <a id="lobby-join-link" href="/" target="_blank" rel="noopener" aria-label="Buka pautan jemputan">
+                        <div id="lobby-qrcode" class="bg-white p-2 rounded-xl shrink-0"></div>
+                    </a>
+                    <div class="text-xs space-y-1.5">
+                        <div class="font-display font-bold text-sm text-ptptnYellow">Imbas Untuk Sertai</div>
+                        <p class="text-slate-300 leading-relaxed">Peserta boleh mengimbas kod QR ini atau buka pautan pelayar dan masukkan kod <span id="qr-code-text" class="font-bold text-white">JD2026</span>.</p>
+                        <div class="inline-flex items-center gap-1.5 text-emeraldGreen font-semibold">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="wifi" aria-hidden="true" class="lucide lucide-wifi w-3.5 h-3.5"><path d="M12 20h.01"></path><path d="M2 8.82a15 15 0 0 1 20 0"></path><path d="M5 12.859a10 10 0 0 1 14 0"></path><path d="M8.5 16.429a5 5 0 0 1 7 0"></path></svg>
+                            <span>Sambungan rentas peranti</span>
+                        </div>
+                        <p id="lobby-local-url" class="hidden text-amber-300">Pautan HTTP ini bergantung pada akses rangkaian peranti.</p>
+                    </div>
+                </div>
+
+                <!-- Host Tournament Settings (Visible to Host) -->
+                <div id="host-config-panel" class="glass-panel rounded-2xl p-4 space-y-4">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                        <h3 class="font-display font-bold text-sm text-ptptnYellow flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sliders" aria-hidden="true" class="lucide lucide-sliders w-4 h-4"><path d="M10 8h4"></path><path d="M12 21v-9"></path><path d="M12 8V3"></path><path d="M17 16h4"></path><path d="M19 12V3"></path><path d="M19 21v-5"></path><path d="M3 14h4"></path><path d="M5 10V3"></path><path d="M5 21v-7"></path></svg>
+                            KONFIGURASI KEJOHANAN (HOS)
+                        </h3>
+                    </div>
+
+                    <!-- Mod Permainan -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Mod Permainan</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="setGameMode('INDIVIDUAL')" id="mode-btn-INDIVIDUAL" class="mode-btn px-2 py-2 rounded-xl text-xs font-bold border border-ptptnYellow bg-ptptnBlue text-ptptnYellow">
+                                Mod A: Individu
+                            </button>
+                            <button onclick="setGameMode('TEAM')" id="mode-btn-TEAM" class="mode-btn px-2 py-2 rounded-xl text-xs font-bold border border-white/15 bg-white/5 text-slate-300">
+                                Mod B: Pasukan
+                            </button>
+                            <button onclick="setGameMode('CUSTOM')" id="mode-btn-CUSTOM" class="mode-btn px-2 py-2 rounded-xl text-xs font-bold border border-white/15 bg-white/5 text-slate-300">
+                                Mod C: Custom
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Team Assignment Tools (If Team Mode) -->
+                    <div id="team-tools-box" class="hidden bg-white/5 p-3 rounded-xl border border-white/10 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-electricBlue">Pengurusan 3 Pasukan (6/Pasukan)</span>
+                            <button onclick="autoAssignTeams()" class="px-2.5 py-1 rounded-lg bg-electricBlue text-darkNavy text-xs font-bold">Agih Automatik</button>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1.5 text-[11px] text-center font-bold">
+                            <div class="bg-blue-600/40 border border-blue-400 py-1 rounded-lg">Team Biru</div>
+                            <div class="bg-yellow-500/40 border border-yellow-300 py-1 rounded-lg text-ptptnYellow">Team Kuning</div>
+                            <div class="bg-slate-200/30 border border-white py-1 rounded-lg text-white">Team Putih</div>
+                        </div>
+                    </div>
+
+                    <!-- Tahap Kesukaran -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Tahap Kesukaran</label>
+                            <select id="select-difficulty" onchange="updateTournamentConfig()" class="w-full bg-darkNavy border border-white/20 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-ptptnYellow">
+                                <option value="EASY">Santai (Mesra Semua)</option>
+                                <option value="NORMAL" selected="">Standard Kejohanan</option>
+                                <option value="HARD">Cabaran Pantas</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Tempoh Pusingan</label>
+                            <select id="select-duration-scale" onchange="updateTournamentConfig()" class="w-full bg-darkNavy border border-white/20 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-ptptnYellow">
+                                <option value="0.5">Pantas (45s - 90s)</option>
+                                <option value="1" selected="">Penuh (90s - 180s)</option>
+                                <option value="0.35">Ujian Kilat (30s - 60s)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Susunan 6 Mini Game -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="text-xs font-semibold text-slate-300">Senarai &amp; Turutan Mini Game</label>
+                            <button onclick="randomizeMiniGames()" class="text-[11px] text-electricBlue hover:underline flex items-center gap-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shuffle" aria-hidden="true" class="lucide lucide-shuffle w-3 h-3"><path d="m18 14 4 4-4 4"></path><path d="m18 2 4 4-4 4"></path><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"></path><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"></path><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"></path></svg> Rawak
+                            </button>
+                        </div>
+                        <div id="lobby-minigame-list" class="space-y-1.5 max-h-44 overflow-y-auto pr-1">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Multi-Tab / Multi-Device Sync Info -->
+                    <div class="bg-emerald-950/50 border border-emerald-500/30 rounded-xl p-3 text-xs space-y-2">
+                        <div class="font-bold text-emeraldGreen flex items-center gap-1.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="network" aria-hidden="true" class="lucide lucide-network w-4 h-4"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg>
+                            <span id="net-status-label">Menyambung ke pelayan…</span>
+                        </div>
+                        <p class="text-slate-300 text-[11px] leading-relaxed">
+                            Peserta di telefon pintar boleh mengimbas QR Code di atas atau memasukkan Room Code <strong class="text-white" id="sync-code-hint">JD2026</strong> dari mana-mana peranti!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Player Ready & Customization Card (For Participants) -->
+                <div id="player-lobby-panel" class="glass-panel rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-electricBlue uppercase">Profil Peserta Anda</span>
+                        <button onclick="openAvatarModal()" class="text-xs text-ptptnYellow underline font-semibold">Tukar Avatar</button>
+                    </div>
+                    <div class="flex items-center gap-3 bg-white/5 p-3 rounded-xl">
+                        <div id="my-lobby-avatar-badge" class="w-12 h-12 rounded-xl bg-ptptnBlue border border-ptptnYellow flex items-center justify-center font-display font-black text-lg text-ptptnYellow">
+                            01
+                        </div>
+                        <div>
+                            <div id="my-lobby-name" class="font-bold text-base text-white">Peserta JD</div>
+                            <div id="my-lobby-avatar-title" class="text-xs text-slate-300">Pakar Dasar</div>
+                        </div>
+                    </div>
+                    <button id="btn-toggle-ready" onclick="togglePlayerReady()" class="w-full py-3.5 rounded-xl bg-emeraldGreen hover:bg-emerald-400 text-darkNavy font-display font-black text-sm tracking-wider btn-3d shadow-lg">
+                        SEDIA UNTUK BERMULA!
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Column: 18 Player Slots Grid -->
+            <div class="lg:col-span-8 glass-panel rounded-2xl p-4 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-white/10">
+                        <div>
+                            <h3 class="font-display font-bold text-sm sm:text-base text-white">SENARAI PESERTA BILIK (MAKSIMUM 18 PEMAIN)</h3>
+                            <p class="text-xs text-slate-400">Semua pemain sebenar yang menyertai sesi dipaparkan secara langsung.</p>
+                        </div>
+                        <div id="lobby-ready-summary" class="px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-ptptnYellow">
+                            1 / 1 Sedia
+                        </div>
+                    </div>
+
+                    <!-- 18 Slots Grid -->
+                    <div id="lobby-players-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 gap-2.5 max-h-[52vh] overflow-y-auto pr-1">
+                        <!-- 18 player cards rendered here -->
+                    </div>
+                </div>
+
+                <!-- Bottom Action Bar -->
+                <div class="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                    <div class="text-xs text-slate-300">
+                        <span class="text-ptptnYellow font-bold">Nota Hos:</span> Permainan boleh dimulakan dengan 1 hingga 18 pemain sebenar pada bila-bila masa.
+                    </div>
+                    <button id="btn-start-tournament" onclick="hostStartTournament()" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-ptptnYellow to-amber-400 text-darkNavy font-display font-black text-sm sm:text-base tracking-wider btn-3d shadow-[0_0_25px_rgba(253,233,0,0.45)] flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play" aria-hidden="true" class="lucide lucide-play w-5 h-5 fill-current"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>
+                        <span>MULAKAN PERMAINAN</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 3. IN-GAME HUD & TOUCH CONTROLS                           -->
+    <!-- ========================================================= -->
+    <div id="view-hud" class="fixed inset-0 z-10 hidden flex-col justify-between pointer-events-none safe-top safe-bottom">
+        <!-- Top HUD Bar -->
+        <div class="px-3 sm:px-6 pt-2 flex items-start justify-between gap-2">
+            <!-- Top Left: Current Rank, Player Name, Round -->
+            <div class="glass-panel rounded-2xl px-3.5 py-2 flex items-center gap-3 pointer-events-auto">
+                <div id="hud-player-stats" class="text-center">
+                    <div class="text-[10px] uppercase text-slate-400 font-bold">Kedudukan</div>
+                    <div id="hud-rank" class="font-display font-black text-xl sm:text-2xl text-ptptnYellow leading-none">#1<span class="text-xs text-slate-400">/1</span></div>
+                </div>
+                <div class="h-8 w-px bg-white/15"></div>
+                <div>
+                    <div id="hud-round-badge" class="text-[10px] font-bold text-electricBlue uppercase">Pusingan 1/6</div>
+                    <div id="hud-player-name" class="font-bold text-xs sm:text-sm text-white truncate max-w-[110px] sm:max-w-[160px]">Pemain 1</div>
+                    <div id="hud-status-text" class="text-[10px] text-emeraldGreen font-semibold">Aktif</div>
+                </div>
+            </div>
+
+            <!-- Top Center: Mini Game Title & Countdown Timer -->
+            <div class="glass-panel rounded-2xl px-4 py-2 text-center border-ptptnYellow/40 shadow-lg">
+                <div id="hud-minigame-name" class="font-display font-bold text-xs sm:text-sm text-ptptnYellow tracking-wide uppercase">OBSTACLE RUSH</div>
+                <div id="hud-timer" class="font-display font-black text-2xl sm:text-3xl text-white tracking-wider leading-tight">02:00</div>
+                <div id="hud-announcement" class="text-[11px] font-bold text-electricBlue animate-pulse hidden">WARNA SASARAN: BIRU</div>
+            </div>
+
+            <!-- Top Right: Current Score, Cumulative Score & Host/Menu Controls -->
+            <div class="flex items-center gap-2 pointer-events-auto">
+                <div id="hud-player-score" class="glass-panel rounded-2xl px-3.5 py-2 text-right hidden sm:block">
+                    <div class="text-[10px] uppercase text-slate-400 font-bold">Mata Pusingan</div>
+                    <div id="hud-round-score" class="font-display font-black text-lg text-emeraldGreen leading-none">0</div>
+                    <div class="text-[10px] text-slate-300 mt-0.5">Jumlah: <span id="hud-total-score" class="font-bold text-ptptnYellow">0</span></div>
+                </div>
+
+                <!-- Mini Live Leaderboard Toggle -->
+                <button onclick="toggleMiniLeaderboard()" class="glass-panel p-2.5 rounded-xl hover:bg-white/15 text-ptptnYellow btn-3d" title="Live Ranking">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trophy" aria-hidden="true" class="lucide lucide-trophy w-5 h-5"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"></path><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"></path><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"></path><path d="M4 22h16"></path><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"></path><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"></path></svg>
+                </button>
+
+                <!-- Host Control Drawer Button -->
+                <button id="btn-hud-host-drawer" onclick="toggleHostDrawer()" class="hidden glass-panel p-2.5 rounded-xl bg-ptptnBlue border-ptptnYellow text-ptptnYellow btn-3d" title="Kawalan Hos">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield" aria-hidden="true" class="lucide lucide-shield w-5 h-5"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>
+                </button>
+
+                <!-- Settings / Exit -->
+                <button onclick="openModal('modal-settings')" class="glass-panel p-2.5 rounded-xl hover:bg-white/15 text-white btn-3d" title="Tetapan">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="settings" aria-hidden="true" class="lucide lucide-settings w-5 h-5"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Floating Live Mini Leaderboard (Top Right Collapsible) -->
+        <div id="hud-live-leaderboard" class="hidden sm:block fixed top-24 right-4 sm:right-6 w-60 glass-panel rounded-2xl p-3 pointer-events-auto">
+            <div class="flex items-center justify-between border-b border-white/10 pb-1.5 mb-2">
+                <span class="font-display font-bold text-[11px] text-ptptnYellow flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emeraldGreen animate-ping"></span>
+                    LIVE RANKING
+                </span>
+                <button onclick="toggleRankProjection()" id="btn-rank-mode" class="text-[10px] px-2 py-0.5 rounded bg-white/10 text-electricBlue font-semibold">
+                    Pusingan Ini
+                </button>
+            </div>
+            <div id="hud-leaderboard-list" class="space-y-1 max-h-48 overflow-y-auto text-xs">
+                <!-- Dynamic live rank rows -->
+            </div>
+        </div>
+
+        <!-- Colour Panic Target Banner (Special Center-Top Indicator) -->
+        <div id="colour-panic-banner" class="hidden mx-auto glass-panel border-2 border-white px-6 py-3 rounded-2xl text-center shadow-2xl">
+            <div class="text-xs uppercase tracking-widest text-slate-300 font-bold">CARI PLATFORM WARNA &amp; SIMBOL:</div>
+            <div id="colour-panic-target" class="font-display font-black text-2xl sm:text-4xl mt-1 tracking-wider">BIRU ●</div>
+            <div class="w-48 h-2 bg-white/20 rounded-full mx-auto mt-2 overflow-hidden">
+                <div id="colour-panic-bar" class="h-full bg-ptptnYellow transition-all duration-100" style="width: 100%"></div>
+            </div>
+        </div>
+
+        <!-- Bottom HUD: Progress, Stamina, Power-up & Mobile Touch Controls -->
+        <div class="px-3 sm:px-6 pb-3 flex flex-col gap-2">
+            <!-- Status Bars (Progress / Stamina / Powerup) -->
+            <div class="mx-auto flex flex-wrap items-center justify-center gap-3 glass-panel px-4 py-2 rounded-2xl">
+                <!-- Progress / Checkpoints -->
+                <div id="hud-progress-container" class="flex items-center gap-2">
+                    <span class="text-[10px] font-bold uppercase text-slate-300">Kemajuan</span>
+                    <div class="w-28 sm:w-40 h-2.5 bg-white/15 rounded-full overflow-hidden">
+                        <div id="hud-progress-bar" class="h-full bg-gradient-to-r from-electricBlue to-emeraldGreen transition-all duration-150" style="width: 0%"></div>
+                    </div>
+                    <span id="hud-progress-text" class="text-xs font-display font-bold text-white">0%</span>
+                </div>
+
+                <!-- Stamina Bar (Mini Trail & Sprint) -->
+                <div id="hud-stamina-container" class="flex items-center gap-2">
+                    <span class="text-[10px] font-bold uppercase text-ptptnYellow">Stamina</span>
+                    <div class="w-24 sm:w-32 h-2.5 bg-white/15 rounded-full overflow-hidden">
+                        <div id="hud-stamina-bar" class="h-full bg-ptptnYellow transition-all duration-100" style="width: 100%"></div>
+                    </div>
+                </div>
+
+                <!-- Active Powerup Badge -->
+                <div id="hud-powerup-container" class="hidden items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-neonPurple/30 border border-neonPurple text-xs font-bold text-purple-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" aria-hidden="true" class="lucide lucide-sparkles w-3.5 h-3.5 text-ptptnYellow"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+                    <span id="hud-powerup-name">Speed Boost</span>
+                </div>
+            </div>
+
+            <!-- Mobile / Touch Virtual Controls (Auto-shown on touch or toggleable) -->
+            <div id="touch-controls-layer" class="flex items-end justify-between w-full pt-1">
+                <!-- Left: Virtual Analog Joystick -->
+                <div id="joystick-zone" class="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-white/10 border-2 border-white/25 backdrop-blur-sm pointer-events-auto flex items-center justify-center">
+                    <div id="joystick-knob" class="w-14 h-14 rounded-full bg-gradient-to-br from-ptptnYellow to-amber-500 border-2 border-white shadow-xl pointer-events-none transform translate-x-0 translate-y-0"></div>
+                </div>
+
+                <!-- Right: Action Buttons (Jump, Sprint, Power-Up) -->
+                <div class="flex items-end gap-3 pointer-events-auto">
+                    <div class="flex flex-col gap-2.5">
+                        <button id="btn-touch-powerup" class="w-14 h-14 rounded-2xl bg-neonPurple/80 border-2 border-purple-300 text-white font-display font-bold text-xs flex flex-col items-center justify-center shadow-lg active:scale-90">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" aria-hidden="true" class="lucide lucide-sparkles w-5 h-5"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+                            <span class="text-[9px]">KUASA</span>
+                        </button>
+                        <button id="btn-touch-sprint" class="w-14 h-14 rounded-2xl bg-electricBlue/80 border-2 border-white text-darkNavy font-display font-bold text-xs flex flex-col items-center justify-center shadow-lg active:scale-90">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="zap" aria-hidden="true" class="lucide lucide-zap w-5 h-5"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"></path></svg>
+                            <span class="text-[9px]">PECUT</span>
+                        </button>
+                    </div>
+
+                    <button id="btn-touch-jump" class="w-20 h-20 rounded-full bg-gradient-to-br from-ptptnYellow to-amber-500 border-4 border-white text-darkNavy font-display font-black text-sm flex flex-col items-center justify-center shadow-2xl active:scale-90">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up" aria-hidden="true" class="lucide lucide-arrow-up w-7 h-7 stroke-[3]"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>
+                        <span class="text-[10px]">LOMPAT</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 4. HOST IN-GAME DRAWER & PROJECTOR OVERLAY                -->
+    <!-- ========================================================= -->
+    <div id="host-ingame-drawer" class="fixed top-20 right-4 z-40 hidden w-80 glass-panel rounded-2xl p-4 border-ptptnYellow space-y-3 pointer-events-auto">
+        <div class="flex items-center justify-between border-b border-white/10 pb-2">
+            <span class="font-display font-bold text-xs text-ptptnYellow">KAWALAN PENTADBIR HOS</span>
+            <button onclick="toggleHostDrawer()" class="text-slate-400 hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-4 h-4"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+            <button onclick="hostPauseResume()" id="btn-host-pause" class="p-2.5 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-300 hover:bg-amber-500/30">
+                Pause Semua
+            </button>
+            <button onclick="hostEndRound()" class="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-300 hover:bg-emerald-500/30">
+                Tamat Pusingan
+            </button>
+            <button onclick="hostRestartRound()" class="p-2.5 rounded-xl bg-electricBlue/20 border border-electricBlue text-electricBlue hover:bg-electricBlue/30">
+                Mula Semula
+            </button>
+            <button onclick="hostSkipRound()" class="p-2.5 rounded-xl bg-purple-500/20 border border-purple-400 text-purple-300 hover:bg-purple-500/30">
+                Langkau Pusingan
+            </button>
+            <button onclick="toggleProjectorMode()" class="p-2.5 rounded-xl bg-white/10 border border-white/20 text-white hover:bg-white/20">
+                Mod Projektor
+            </button>
+            <button onclick="exportResultsCSV()" class="p-2.5 rounded-xl bg-white/10 border border-white/20 text-white hover:bg-white/20">
+                Muat Turun CSV
+            </button>
+        </div>
+        <button id="btn-game-reset" onclick="hostResetTournament()" class="hidden w-full mt-2 p-2.5 rounded-xl bg-white/10 text-white text-xs font-bold">Tetapkan Semula Kejohanan</button>
+        <button onclick="hostEndTournament()" class="w-full p-2.5 rounded-xl bg-red-600/80 hover:bg-red-600 text-white text-xs font-bold">
+            Tamatkan Kejohanan Sekarang
+        </button>
+    </div>
+
+    <!-- Projector Screen HUD Overlay (16:9 Clean Display) -->
+    <div id="projector-overlay" class="fixed inset-0 z-30 hidden flex-col justify-between p-6 pointer-events-none">
+        <div class="flex items-center justify-between glass-panel px-6 py-4 rounded-2xl border-ptptnYellow/50 pointer-events-auto">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-ptptnBlue border-2 border-ptptnYellow flex items-center justify-center font-display font-black text-ptptnYellow text-xl">JD</div>
+                <div>
+                    <div class="text-xs font-bold text-electricBlue tracking-widest uppercase">PAPARAN PROJEKTOR RASMI</div>
+                    <h1 class="font-display font-black text-2xl text-white">JABATAN DASAR HYPER CASUAL GAMES</h1>
+                </div>
+            </div>
+            <div class="text-center">
+                <div id="proj-minigame-title" class="font-display font-bold text-lg text-ptptnYellow">OBSTACLE RUSH</div>
+                <div id="proj-timer" class="font-display font-black text-4xl text-white">02:00</div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="cycleProjectorCamera()" class="px-4 py-2 rounded-xl bg-ptptnBlue border border-ptptnYellow text-ptptnYellow text-xs font-bold btn-3d">
+                    Kamera: <span id="proj-cam-mode">Auto</span>
+                </button>
+                <button onclick="toggleProjectorMode()" class="px-4 py-2 rounded-xl bg-white/10 text-white text-xs font-bold btn-3d">
+                    Tutup Projektor
+                </button>
+            </div>
+        </div>
+
+        <!-- Split View Leaderboard on Right -->
+        <div class="ml-auto w-80 glass-panel rounded-2xl p-4 pointer-events-auto my-auto max-h-[70vh] overflow-y-auto">
+            <div class="font-display font-bold text-sm text-ptptnYellow border-b border-white/10 pb-2 mb-3 flex justify-between">
+                <span>KEDUDUKAN SEMASA</span>
+                <span>18 SLOT</span>
+            </div>
+            <div id="proj-leaderboard-list" class="space-y-1.5 text-xs"></div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 5. PRE-ROUND TUTORIAL & COUNTDOWN OVERLAY                 -->
+    <!-- ========================================================= -->
+    <div id="view-countdown" class="fixed inset-0 z-40 hidden items-center justify-center bg-darkNavy/85 backdrop-blur-md p-4 pointer-events-auto">
+        <div class="glass-panel border-2 border-ptptnYellow rounded-3xl p-6 sm:p-8 max-w-xl w-full text-center space-y-5 shadow-2xl">
+            <div class="inline-block px-4 py-1 rounded-full bg-ptptnBlue text-ptptnYellow font-display font-bold text-xs tracking-widest uppercase" id="cd-round-label">
+                PUSINGAN 1 DARIPADA 6
+            </div>
+            <h2 id="cd-minigame-title" class="font-display font-black text-3xl sm:text-4xl text-white">OBSTACLE RUSH</h2>
+            <p id="cd-minigame-desc" class="text-sm text-slate-300 leading-relaxed">
+                Berlari, melompat dan elakkan halangan bergerak untuk sampai ke garisan penamat terpantas!
+            </p>
+
+            <!-- Quick Control Guide -->
+            <div class="grid grid-cols-2 gap-3 bg-white/5 p-4 rounded-2xl border border-white/10 text-left text-xs">
+                <div>
+                    <div class="font-bold text-electricBlue mb-1">Komputer:</div>
+                    <div class="text-slate-300">WASD / Kekunci Anak Panah: Gerak<br>Spacebar: Lompat • Shift: Pecut</div>
+                </div>
+                <div>
+                    <div class="font-bold text-ptptnYellow mb-1">Telefon Pintar:</div>
+                    <div class="text-slate-300">Joystick Kiri: Gerak<br>Butang Kanan: Lompat &amp; Pecut</div>
+                </div>
+            </div>
+
+            <div class="py-2">
+                <div class="text-xs uppercase tracking-widest text-slate-400 mb-1">Permainan Bermula Dalam</div>
+                <div id="cd-number" class="font-display font-black text-6xl sm:text-7xl text-ptptnYellow animate-bounce">5</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 6. ROUND TRANSITION & LEADERBOARD OVERLAY                 -->
+    <!-- ========================================================= -->
+    <div id="view-round-summary" class="fixed inset-0 z-40 hidden items-center justify-center bg-darkNavy/90 backdrop-blur-md p-4 overflow-y-auto pointer-events-auto">
+        <div class="glass-panel border-2 border-electricBlue rounded-3xl p-6 max-w-3xl w-full space-y-5 shadow-2xl my-auto">
+            <div class="text-center">
+                <span class="px-3 py-1 rounded-full bg-emeraldGreen/20 text-emeraldGreen font-bold text-xs uppercase">Pusingan Selesai</span>
+                <h2 id="rs-title" class="font-display font-black text-2xl sm:text-3xl text-white mt-2">KEPUTUSAN PUSINGAN 1</h2>
+            </div>
+
+            <!-- Top 3 Highlight Cards -->
+            <div id="rs-top3" class="grid grid-cols-3 gap-3 text-center">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Full Cumulative Standings -->
+            <div class="bg-white/5 rounded-2xl p-3 border border-white/10 max-h-60 overflow-y-auto">
+                <div class="grid grid-cols-12 text-[11px] font-bold text-slate-400 pb-2 border-b border-white/10 px-2">
+                    <div class="col-span-2">KED.</div>
+                    <div class="col-span-5">PEMAIN / AVATAR</div>
+                    <div class="col-span-2 text-right">+MATA</div>
+                    <div class="col-span-3 text-right">JUMLAH</div>
+                </div>
+                <div id="rs-standings-list" class="divide-y divide-white/5 text-xs">
+                    <!-- Rows -->
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <div class="text-xs text-slate-300">
+                    Pusingan seterusnya akan bermula secara automatik dalam <span id="rs-next-timer" class="font-display font-bold text-ptptnYellow text-base">10</span>s
+                </div>
+                <button id="btn-next-round-now" onclick="proceedToNextRound()" class="px-6 py-3 rounded-xl bg-ptptnYellow text-darkNavy font-display font-black text-xs sm:text-sm btn-3d">
+                    TERUSKAN SEKARANG
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 7. GRAND FINAL & 3D PODIUM OVERLAY                        -->
+    <!-- ========================================================= -->
+    <div id="view-podium" class="fixed inset-0 z-40 hidden flex-col justify-between p-4 sm:p-6 overflow-y-auto pointer-events-auto">
+        <!-- Top Banner -->
+        <div class="text-center glass-panel rounded-3xl p-4 sm:p-5 max-w-4xl mx-auto w-full border-2 border-ptptnYellow shadow-2xl">
+            <div class="text-xs font-bold tracking-widest text-ptptnYellow uppercase">KEPUTUSAN RASMI KEJOHANAN</div>
+            <h1 class="font-display font-black text-2xl sm:text-4xl md:text-5xl text-white mt-1">
+                TAHNIAH, JAGUH JABATAN DASAR!
+            </h1>
+            <div id="podium-winners-banner" class="mt-3 flex flex-wrap justify-center gap-3 text-xs sm:text-sm font-bold">
+                <!-- Top 3 pills -->
+            </div>
+        </div>
+
+        <!-- Bottom Standings, Special Awards & Certificate Actions -->
+        <div class="glass-panel rounded-3xl p-4 sm:p-5 max-w-5xl mx-auto w-full space-y-4 mt-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Overall Ranking Table -->
+                <div>
+                    <h3 class="font-display font-bold text-xs text-ptptnYellow uppercase mb-2">Kedudukan Keseluruhan</h3>
+                    <div id="podium-full-table" class="bg-white/5 rounded-xl p-2 max-h-44 overflow-y-auto space-y-1 text-xs">
+                        <!-- Rows -->
+                    </div>
+                </div>
+
+                <!-- Special Awards -->
+                <div>
+                    <h3 class="font-display font-bold text-xs text-electricBlue uppercase mb-2">Anugerah Khas Jabatan Dasar</h3>
+                    <div id="podium-awards-grid" class="grid grid-cols-2 gap-2 text-xs">
+                        <!-- Awards -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2 border-t border-white/10">
+                <button id="btn-podium-certificate" onclick="openCertificateModal()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-ptptnYellow to-amber-400 text-darkNavy font-display font-black text-xs sm:text-sm btn-3d flex items-center gap-2 shadow-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="award" aria-hidden="true" class="lucide lucide-award w-4 h-4"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></svg>
+                    <span>Sijil Digital Saya</span>
+                </button>
+                <button onclick="exportResultsCSV()" class="px-4 py-3 rounded-xl bg-emeraldGreen text-darkNavy font-bold text-xs sm:text-sm btn-3d flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" aria-hidden="true" class="lucide lucide-download w-4 h-4"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>
+                    <span>Muat Turun CSV</span>
+                </button>
+                <button id="btn-podium-lobby" onclick="returnToLobby()" class="px-4 py-3 rounded-xl bg-ptptnBlue border border-ptptnYellow text-ptptnYellow font-bold text-xs sm:text-sm btn-3d">
+                    Kembali ke Bilik Menunggu
+                </button>
+                <button onclick="exitToLanding()" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm btn-3d">
+                    Tamatkan Sesi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODALS (JOIN, AVATAR, SETTINGS, HOW-TO, CERTIFICATE)      -->
+    <!-- ========================================================= -->
+
+    <!-- Join Room Modal -->
+    <div id="modal-join" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 pointer-events-auto">
+        <div class="glass-panel border border-emerald-400/50 rounded-3xl p-6 max-w-md w-full space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg text-white">Sertai Kejohanan</h3>
+                <button onclick="closeModal('modal-join')" class="text-slate-400 hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+            </div>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Room Code (6 Aksara)</label>
+                    <input id="input-room-code" type="text" maxlength="6" placeholder="Contoh: JD2026" class="w-full bg-darkNavy border border-white/20 rounded-xl px-4 py-3 font-display font-bold text-lg text-ptptnYellow uppercase tracking-widest focus:outline-none focus:border-ptptnYellow">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Panggilan Anda</label>
+                    <input id="input-player-name" type="text" maxlength="18" placeholder="Masukkan nama anda" class="w-full bg-darkNavy border border-white/20 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-ptptnYellow">
+                </div>
+            </div>
+            <div class="flex gap-2 pt-2">
+                <button onclick="openAvatarModal()" class="px-4 py-3 rounded-xl bg-white/10 text-xs font-bold text-ptptnYellow">Pilih Avatar</button>
+                <button onclick="submitJoinRoom()" class="flex-1 py-3 rounded-xl bg-emeraldGreen text-darkNavy font-display font-black text-sm btn-3d">MASUK BILIK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Avatar & Outfit Customization Modal (18 Original Avatars) -->
+    <div id="modal-avatar" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 pointer-events-auto">
+        <div class="glass-panel border border-neonPurple/50 rounded-3xl p-5 sm:p-6 max-w-2xl w-full space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-display font-bold text-lg text-white">Pilih Avatar &amp; Identiti (18 Watak Asli)</h3>
+                    <p class="text-xs text-slate-400">Semua avatar mempunyai keupayaan dan kelajuan yang sama (100% Adil).</p>
+                </div>
+                <button onclick="closeModal('modal-avatar')" class="text-slate-400 hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+            </div>
+
+            <!-- 18 Avatars Grid -->
+            <div id="avatar-selection-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-60 overflow-y-auto pr-1">
+                <!-- Rendered by JS -->
+            </div>
+
+            <!-- Outfit Color & Accessory -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-white/10">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Warna Pakaian / Jersi</label>
+                    <div id="color-swatches" class="flex flex-wrap gap-2">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Aksesori Kepala</label>
+                    <select id="select-accessory" onchange="updateMyAvatarConfig()" class="w-full bg-darkNavy border border-white/20 rounded-xl px-3 py-2 text-xs text-white">
+                        <option value="NONE">Tiada Aksesori</option>
+                        <option value="CROWN">Mahkota Mini</option>
+                        <option value="VISOR">Visor Siber</option>
+                        <option value="ANTENNA">Antena Pintar</option>
+                        <option value="CAP">Topi Sukan JD</option>
+                    </select>
+                </div>
+            </div>
+
+            <button onclick="closeModal('modal-avatar')" class="w-full py-3 rounded-xl bg-ptptnYellow text-darkNavy font-display font-black text-sm btn-3d">
+                SIMPAN AVATAR
+            </button>
+        </div>
+    </div>
+
+    <!-- Settings Modal (Graphics Quality, Audio, Accessibility) -->
+    <div id="modal-settings" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 pointer-events-auto">
+        <div class="glass-panel border border-white/20 rounded-3xl p-6 max-w-md w-full space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg text-white">Tetapan Permainan</h3>
+                <button onclick="closeModal('modal-settings')" class="text-slate-400 hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+            </div>
+
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-semibold text-slate-300 mb-1">Kualiti Grafik 3D</label>
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button onclick="setGraphicsQuality('LOW')" class="gfx-btn py-2 rounded-lg bg-white/10 font-bold" data-q="LOW">LOW</button>
+                        <button onclick="setGraphicsQuality('MEDIUM')" class="gfx-btn py-2 rounded-lg bg-white/10 font-bold" data-q="MEDIUM">MEDIUM</button>
+                        <button onclick="setGraphicsQuality('HIGH')" class="gfx-btn py-2 rounded-lg bg-white/10 font-bold" data-q="HIGH">HIGH</button>
+                        <button onclick="setGraphicsQuality('AUTO')" class="gfx-btn py-2 rounded-lg bg-ptptnBlue border border-ptptnYellow text-ptptnYellow font-bold" data-q="AUTO">AUTO</button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between pt-2">
+                    <span class="font-semibold text-slate-300">Kesan Bunyi &amp; Muzik (Web Audio)</span>
+                    <button id="btn-toggle-audio" onclick="toggleAudioMute()" class="px-3 py-1.5 rounded-lg bg-emeraldGreen text-darkNavy font-bold">AKTIF</button>
+                </div>
+
+                <div class="space-y-2 pt-1">
+                    <div>
+                        <div class="flex justify-between text-[11px] text-slate-300 mb-1">
+                            <span>Kelantangan Muzik Latar (BGM)</span>
+                            <span id="lbl-bgm-vol">65%</span>
+                        </div>
+                        <input id="slider-bgm-vol" type="range" min="0" max="100" value="65" oninput="setMusicVolume(this.value)" class="w-full accent-ptptnYellow cursor-pointer">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-[11px] text-slate-300 mb-1">
+                            <span>Kelantangan Kesan Bunyi (SFX)</span>
+                            <span id="lbl-sfx-vol">80%</span>
+                        </div>
+                        <input id="slider-sfx-vol" type="range" min="0" max="100" value="80" oninput="setSfxVolume(this.value)" class="w-full accent-electricBlue cursor-pointer">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <span class="font-semibold text-slate-300">Papar Kawalan Sentuh Pada Skrin</span>
+                    <input id="chk-force-touch" type="checkbox" checked="" onchange="toggleForceTouch(this.checked)" class="w-4 h-4 accent-ptptnYellow">
+                </div>
+            </div>
+
+            <div class="pt-2 flex gap-2">
+                <button onclick="exitToLanding()" class="flex-1 py-2.5 rounded-xl bg-red-500/20 border border-red-500/40 text-red-300 font-bold text-xs">Menu Utama</button>
+                <button onclick="closeModal('modal-settings')" class="flex-1 py-2.5 rounded-xl bg-ptptnYellow text-darkNavy font-bold text-xs">Selesai</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- How To Play Modal -->
+    <div id="modal-howto" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 pointer-events-auto">
+        <div class="glass-panel border border-electricBlue/50 rounded-3xl p-6 max-w-2xl w-full space-y-4 max-h-[85vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg text-ptptnYellow">Panduan 6 Cabaran Jabatan Dasar</h3>
+                <button onclick="closeModal('modal-howto')" class="text-slate-400 hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div class="bg-white/5 p-3 rounded-xl border border-white/10">
+                    <div class="font-bold text-ptptnYellow">1. OBSTACLE RUSH (120s)</div>
+                    <p class="text-slate-300 mt-1">Perlumbaan berhalangan 3D. Elak tukul berputar, bola gergasi &amp; dinding bergerak menuju garisan penamat.</p>
+                </div>
+                <div class="bg-white/5 p-3 rounded-xl border border-white/10">
+                    <div class="font-bold text-electricBlue">2. COLOUR PANIC (90s)</div>
+                    <p class="text-slate-300 mt-1">Berdiri di atas jubin warna &amp; simbol yang diumumkan sebelum jubin lain hilang!</p>
+                </div>
+                <div class="bg-white/5 p-3 rounded-xl border border-white/10">
+                    <div class="font-bold text-amber-300">3. COIN FRENZY (90s)</div>
+                    <p class="text-slate-300 mt-1">Kumpul JD Points, Kristal JD &amp; Mystery Box. Gunakan Magnet &amp; Speed Boost untuk menang.</p>
+                </div>
+                <div class="bg-white/5 p-3 rounded-xl border border-white/10">
+                    <div class="font-bold text-coralOrange">4. DODGE MADNESS (90s)</div>
+                    <p class="text-slate-300 mt-1">Bertahan dalam arena yang mengecil sambil mengelak pancaran laser maya, bola gergasi &amp; objek jatuh.</p>
+                </div>
+                <div class="bg-white/5 p-3 rounded-xl border border-white/10">
+                    <div class="font-bold text-neonPurple">5. SKY JUMP (120s)</div>
+                    <p class="text-slate-300 mt-1">Lompat merentasi platform terapung dan jump pad ke puncak tertinggi.</p>
+                </div>
+                <div class="bg-white/5 p-3 rounded-xl border border-white/10">
+                    <div class="font-bold text-emeraldGreen">6. MINI TRAIL CHALLENGE (180s)</div>
+                    <p class="text-slate-300 mt-1">Larian denai hutan tropika Malaysia. Urus stamina anda dan ambil Energy Gel di laluan!</p>
+                </div>
+            </div>
+            <button onclick="closeModal('modal-howto')" class="w-full py-3 rounded-xl bg-ptptnBlue border border-ptptnYellow text-ptptnYellow font-bold text-xs">FAHAM, JOM MAIN!</button>
+        </div>
+    </div>
+
+    <!-- Digital Certificate Modal -->
+    <div id="modal-certificate" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 pointer-events-auto">
+        <div class="glass-panel border-2 border-ptptnYellow rounded-3xl p-5 max-w-2xl w-full space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-base text-ptptnYellow">Sijil Penyertaan &amp; Pencapaian Digital</h3>
+                <button onclick="closeModal('modal-certificate')" class="text-slate-400 hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+            </div>
+            <div class="bg-darkNavy rounded-2xl p-2 flex justify-center overflow-hidden">
+                <canvas id="certificate-canvas" width="900" height="620" class="w-full h-auto rounded-xl shadow-2xl"></canvas>
+            </div>
+            <div class="flex justify-end gap-3">
+                <button onclick="downloadCertificatePNG()" class="px-6 py-3 rounded-xl bg-ptptnYellow text-darkNavy font-display font-black text-xs sm:text-sm btn-3d flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" aria-hidden="true" class="lucide lucide-download w-4 h-4"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>
+                    <span>Muat Turun Sijil (PNG)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CORE GAME ENGINE, MULTIPLAYER SYNC & 6 MINI GAMES SCRIPT  -->
+    <!-- ========================================================= -->
+<span id="network-status" class="network-status hidden" role="status" aria-live="polite"></span>
+</body>
+</html>
